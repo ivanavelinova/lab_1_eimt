@@ -2,6 +2,9 @@ package mk.finki.ukim.lab_1.model.domain;
 
 
 import jakarta.persistence.*;
+import mk.finki.ukim.lab_1.model.enums.BookState;
+import mk.finki.ukim.lab_1.model.enums.Category;
+
 import java.time.LocalDateTime;
 
 @Entity

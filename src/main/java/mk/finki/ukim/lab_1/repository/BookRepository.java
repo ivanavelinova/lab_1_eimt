@@ -1,8 +1,8 @@
 package mk.finki.ukim.lab_1.repository;
 
 import mk.finki.ukim.lab_1.model.domain.Book;
-import mk.finki.ukim.lab_1.model.domain.BookState;
-import mk.finki.ukim.lab_1.model.domain.Category;
+import mk.finki.ukim.lab_1.model.enums.BookState;
+import mk.finki.ukim.lab_1.model.enums.Category;
 import mk.finki.ukim.lab_1.model.projection.BookDetailsView;
 import mk.finki.ukim.lab_1.model.projection.BookShortView;
 import mk.finki.ukim.lab_1.model.projection.BookStatsProjection;

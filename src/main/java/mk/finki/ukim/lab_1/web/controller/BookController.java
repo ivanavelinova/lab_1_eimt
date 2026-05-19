@@ -1,19 +1,10 @@
 package mk.finki.ukim.lab_1.web.controller;
 
-import jakarta.validation.Valid;
-import mk.finki.ukim.lab_1.model.domain.Book;
-import mk.finki.ukim.lab_1.model.domain.BookState;
-import mk.finki.ukim.lab_1.model.domain.Category;
-import mk.finki.ukim.lab_1.model.dto.BookListDto;
-import mk.finki.ukim.lab_1.model.dto.BookWithAuthorAndCountryDto;
 import mk.finki.ukim.lab_1.model.dto.CreateBookDto;
-import mk.finki.ukim.lab_1.model.projection.BookStatsProjection;
-import mk.finki.ukim.lab_1.service.domain.BookService;
-import org.springframework.data.domain.Page;
+import mk.finki.ukim.lab_1.model.dto.DisplayBookDetailsDto;
+import mk.finki.ukim.lab_1.model.dto.DisplayBookDto;
+import mk.finki.ukim.lab_1.service.application.BookApplicationService;
 import org.springframework.web.bind.annotation.*;
-import mk.finki.ukim.lab_1.model.projection.BookShortView;
-import mk.finki.ukim.lab_1.model.projection.BookDetailsView;
-import mk.finki.ukim.lab_1.model.projection.BookViewProjection;
 
 import java.util.List;
 
@@ -21,71 +12,38 @@ import java.util.List;
 @RequestMapping("/api/books")
 public class BookController {
 
-    private final BookService bookService;
+    private final BookApplicationService bookApplicationService;
 
-    public BookController(BookService bookService){
-        this.bookService = bookService;
+    public BookController(BookApplicationService bookApplicationService) {
+        this.bookApplicationService = bookApplicationService;
     }
 
     @GetMapping
-    public List<Book> findAll() {
-        return bookService.findAll();
+    public List<DisplayBookDto> findAll() {
+        return bookApplicationService.findAll();
     }
 
-    @PostMapping
-    public Book create(@Valid @RequestBody CreateBookDto dto) {
-        return bookService.create(dto);
+    @GetMapping("/{id}")
+    public DisplayBookDetailsDto findById(@PathVariable Long id) {
+        return bookApplicationService.findWithDetailsById(id)
+                .orElseThrow(() -> new RuntimeException("Book not found"));
     }
 
-    @PutMapping("/{id}")
-    public Book update(@PathVariable Long id, @Valid @RequestBody CreateBookDto dto) {
-        return bookService.update(id, dto);
+    @PostMapping("/add")
+    public DisplayBookDto create(@RequestBody CreateBookDto dto) {
+        return bookApplicationService.create(dto);
     }
 
-    @DeleteMapping("/{id}")
-    public void delete(@PathVariable Long id) {
-        bookService.delete(id);
+    @PutMapping("/{id}/edit")
+    public DisplayBookDto update(@PathVariable Long id,
+                                 @RequestBody CreateBookDto dto) {
+        return bookApplicationService.update(id, dto)
+                .orElseThrow(() -> new RuntimeException("Book not found"));
     }
 
-    @PutMapping("/{id}/rent")
-    public Book rent(@PathVariable Long id) {
-        return bookService.rent(id);
-    }
-
-    @GetMapping("/search")
-    public Page<BookListDto> search(
-            @RequestParam(required = false) Category category,
-            @RequestParam(required = false) BookState state,
-            @RequestParam(required = false) Long authorId,
-            @RequestParam(required = false) Boolean available,
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "5") int size,
-            @RequestParam(defaultValue = "5") String sort) {
-        return bookService.search(category, state, authorId, available, page, size, sort);
-    }
-
-    @GetMapping("/short")
-    public List<BookShortView> findAllShort() {
-        return bookService.findAllShort();
-    }
-
-    @GetMapping("/details")
-    public List<BookDetailsView> findAllDetails() {
-        return bookService.findAllDetails();
-    }
-
-    @GetMapping("/with-details")
-    public List<BookWithAuthorAndCountryDto> findAllWithDetails() {
-        return bookService.findAllWithDetails();
-    }
-
-    @GetMapping("/view")
-    public List<BookViewProjection> getFromView() {
-        return bookService.findAllFromView();
-    }
-
-    @GetMapping("/stats")
-    public List<BookStatsProjection> stats() {
-        return bookService.getStats();
+    @DeleteMapping("/{id}/delete")
+    public DisplayBookDto delete(@PathVariable Long id) {
+        return bookApplicationService.delete(id)
+                .orElseThrow(() -> new RuntimeException("Book not found"));
     }
 }

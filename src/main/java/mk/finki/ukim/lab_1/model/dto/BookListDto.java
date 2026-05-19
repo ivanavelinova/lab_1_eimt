@@ -1,8 +1,8 @@
 package mk.finki.ukim.lab_1.model.dto;
 
 
-import mk.finki.ukim.lab_1.model.domain.BookState;
-import mk.finki.ukim.lab_1.model.domain.Category;
+import mk.finki.ukim.lab_1.model.enums.BookState;
+import mk.finki.ukim.lab_1.model.enums.Category;
 
 public class BookListDto {
 
